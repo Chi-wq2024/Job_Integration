@@ -9,3 +9,6 @@ def create_area_controller(query: dict) -> dict:
     result = usecase.main(parameters)
     
     return result
+
+def get_jobs_in_area():
+    pass

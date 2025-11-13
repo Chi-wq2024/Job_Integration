@@ -1,3 +1,4 @@
+from typing import List
 from sqlalchemy import Column, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import relationship, backref
 
@@ -25,3 +26,12 @@ class Job(DECLARATIVE_BASE):
     def insert_job(**kwargs):
         db.session.add(Job(**kwargs))
         db.session.commit()
+
+    @classmethod
+    def get_jobs(cls, **kwargs)->List["Job"]:
+        query = db.session.query(cls)
+
+        if "area_id" in kwargs:
+            query = query.filter(cls.area_id == kwargs["area_id"])
+
+        return query.all()

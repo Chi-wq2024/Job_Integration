@@ -91,7 +91,7 @@ def scraping_and_analysis_web(state_code: str):
                 "job_link": job_link,
                 "company": company,
                 "content": job_content,
-                "location": location,
+                "address": location,
                 "salary": salary,
                 "edu_condition": education,
                 "exp_condition": experience,
