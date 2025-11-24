@@ -11,6 +11,7 @@ config = context.config
 
 from app.config import config as ENV
 from app.db.connector import db
+from app.db.models import *  # Import models to register them with the metadata
 config.set_main_option(
     "sqlalchemy.url",
     f"postgresql+psycopg2://{ENV.DB_USERNAME}:{ENV.DB_PASSWORD}@{ENV.DB_HOST}:{ENV.DB_PORT}/{ENV.DB_NAME}"

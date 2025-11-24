@@ -1,0 +1,1 @@
+from app.db.models.areas import Area

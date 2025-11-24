@@ -19,6 +19,7 @@ class Connector:
         )
         self.engine = self._create_engine(self.engine_url, self.echo)
         self.session_factory = scoped_session(sessionmaker(bind=self.engine))
+        self.session = self.session_factory()
         self.base = DECLARATIVE_BASE
 
     def _create_engine(self, engine_url: str, echo: bool):
