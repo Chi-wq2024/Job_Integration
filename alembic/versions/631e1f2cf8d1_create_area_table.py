@@ -23,10 +23,9 @@ def upgrade() -> None:
     op.create_table('areas',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
     sa.Column('continent', sa.String(), nullable=False),
-    sa.Column('country', sa.String(), nullable=False),
-    sa.Column('city', sa.String(), nullable=False),
-    sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('continent', 'country', 'city', name='area_uc')
+    sa.Column('country', sa.String(), nullable=True),
+    sa.Column('city', sa.String(), nullable=True),
+    sa.PrimaryKeyConstraint('id')
     )
     # ### end Alembic commands ###
 
