@@ -2,7 +2,7 @@ import requests
 import pandas as pd
 import time
 
-keyword = "資料工程師"
+
 all_jobs = []
 
 headers = {
@@ -11,7 +11,7 @@ headers = {
 }
 
 # 先抓第一頁，取得總筆數和每頁筆數
-url = f"https://www.104.com.tw/jobs/search/list?keyword={keyword}&page=1"
+url = f" "
 res = requests.get(url, headers=headers)
 data = res.json()
 
@@ -22,7 +22,7 @@ print(f"總共有 {total_jobs} 筆職缺，約 {total_pages} 頁")
 
 # 爬每一頁
 for page in range(1, total_pages + 1):
-    url = f"https://www.104.com.tw/jobs/search/list?keyword={keyword}&page={page}"
+    url = f" "
     res = requests.get(url, headers=headers)
     data = res.json()
     
