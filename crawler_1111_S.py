@@ -3,8 +3,6 @@ from bs4 import BeautifulSoup
 import pandas as pd
 import time
 
-import time
-
 def safe_request(url, headers, max_retry=5):
     retry = 0
     while retry < max_retry:
@@ -32,12 +30,11 @@ def scrape_1111_all_pages():
         "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"
     }
 
-    base_url = "https://www.1111.com.tw/search/job?page={}&col=ab&sort=desc"
-
+    base_url = "https://www.1111.com.tw/search/job?page=1&col=ab&sort=desc&c0=100900%2C101100%2C101200%2C101300%2C101400%2C101500%2C101600%2C101800%2C102000"
     all_jobs = []
     page = 1
 
-    while page<=10:
+    while page<=150:
 
         print(f"正在爬第 {page} 頁...")
 
@@ -72,7 +69,7 @@ def scrape_1111_all_pages():
                 company = company_and_category.h2.text if company_and_category else ""
                 category = company_and_category.h3.text if company_and_category else ""
 
-                job_tags = job.find_all("div", class_="tag normal")
+                job_tags = job.find_all("div", class_="tag")
                 job_tags_text = [tag.find("div", class_="pt-1").text for tag in job_tags]
 
                 content_ele = job.find("p", class_="text-base")
@@ -117,8 +114,8 @@ def scrape_1111_all_pages():
 
     # 全部結束後存成 Excel
     df = pd.DataFrame(all_jobs)
-    df.to_excel("1111_all_jobs.xlsx", index=False)
-    print("📁 已成功輸出成 1111_all_jobs.xlsx")
+    df.to_excel("1111_all_jobs_S.xlsx", index=False)
+    print("📁 已成功輸出成 1111_all_jobs_S.xlsx")
 
 
 if __name__ == "__main__":
