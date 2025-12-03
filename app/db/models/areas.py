@@ -10,13 +10,13 @@ class Area(DECLARATIVE_BASE):
     country = Column(String, nullable=True)
     city = Column(String, nullable=True)
 
-    @staticmethod
-    def insert_area(**kwargs):
+    @classmethod
+    def insert_area(cls, **kwargs):
         db.session.add(Area(**kwargs))
         db.session.commit()
 
-    @staticmethod
-    def get_area(**kwargs)->list["Area"]:
+    @classmethod
+    def get_area(cls, **kwargs)->list["Area"]:
         
         query = db.session.query(Area)
         if "continent" in kwargs:
@@ -26,5 +26,24 @@ class Area(DECLARATIVE_BASE):
         if "city" in kwargs:
             query = query.filter(Area.city == kwargs["city"])
         
-        return query.all()
+        return query.first()
+    
+    @classmethod
+    def process_area_name(cls, input_area: str):
+
+        continent, country, city = None, None, None
+        
+        if "市" in input_area:
+            continent = "亞洲"
+            country = "台灣"
+            city = input_area.split("市")[0] + "市"
+
+        if "縣" in input_area:
+            continent = "亞洲"
+            country = "台灣"
+            city = input_area.split("縣")[0] + "縣"
+
+        return continent, country, city
+
+        
         
