@@ -28,6 +28,13 @@ class Job(DECLARATIVE_BASE):
 
     area_id = Column(Integer, ForeignKey('areas.id'), nullable=False)
     area = relationship('Area', backref=backref('jobs', lazy=True))
+    
+    # 建立與會員的多對多關係，透過 MemberJobFavorite 表連接
+    member_favorites = relationship("MemberJobFavorite", back_populates="job")
+
+    @staticmethod
+    def insert_job(**kwargs):
+        db.session.add(Job(**kwargs))
 
     status = Column(
         SAEnum(
@@ -72,29 +79,3 @@ class Job(DECLARATIVE_BASE):
             job.status = JobStatus.INACTIVE.value
 
         db.session.commit()
-
-    @classmethod
-    def get_all_finding_jobs(cls)->List["Job"]:
-        jobs = db.session.query(cls).filter(
-            cls.status == JobStatus.ACTIVE.value
-        )
-        return jobs.all()
-    
-    @classmethod
-    def insert_on_conflict_do_update(cls, jobs: list):
-        total_jobs = len(jobs)
-        batch_size = 20
-        for i in range(0, total_jobs, batch_size):
-            stmt = insert(cls).values(jobs[i: i+batch_size])
-            stmt.on_conflict_do_update(
-                index_elements=[cls.title, cls.company, cls.address, cls.job_link],
-                set_={
-                    c.key: getattr(stmt.excluded, c.key) for c in cls.__table__.columns if c.key != "id"
-                }
-            )
-            try:
-                db.session.execute(stmt)
-                db.session.commit()
-            except Exception as e:
-                db.session.rollback()
-                print(f"Insert Error: {e}")

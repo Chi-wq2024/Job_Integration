@@ -1,7 +1,7 @@
 # crud.py
 
 from sqlalchemy.orm import Session
-# 假設您已正確匯入 Job 和 Area 模型
+from sqlalchemy import or_
 from app.db.models.jobs import Job
 from app.db.models.areas import Area 
 from typing import List
@@ -28,4 +28,24 @@ def get_jobs_by_city(db: Session, city_or_address: str) -> List[Job]:
     # 確認查詢結果
     print(f"DEBUG: 查詢到職缺數量: {len(jobs)}")
     
+    return jobs
+
+
+def search_jobs(db: Session, keyword: str):
+    """
+    根據關鍵字搜尋職缺標題 (title) 或公司名稱 (company_name)。
+    """
+    if not keyword:
+        return []
+
+    # 使用 LIKE 進行模糊匹配，並使用 or_ 允許在多個欄位中搜尋
+    search_pattern = f"%{keyword}%"
+    
+    jobs = db.query(Job).filter(
+        or_(
+            Job.title.ilike(search_pattern),  # 職缺名稱欄位為 title
+            Job.company.ilike(search_pattern) # 公司名稱欄位為 company
+        )
+    ).limit(100).all() # 限制返回筆數，避免過度查詢
+
     return jobs
