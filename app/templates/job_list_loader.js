@@ -4,7 +4,7 @@ const API_BASE_URL = 'http://127.0.0.1:8000';
 function displayJobs(titleText, jobsData) {
     const container = document.getElementById('job-list-container');
     
-    // 修正：標題從參數中獲取
+    // 標題從參數中獲取
     let htmlContent = `<h1>${titleText} (${jobsData.length} 筆)</h1>`;
     
     if (jobsData.length > 0) {

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>DBA/管理員後台 - 職缺系統</title>
+    <style>
+        /* 基礎樣式 */
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 80%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .status { font-weight: bold; color: green; }
+    </style>
+</head>
+<body>
+    <h1>📋 系統管理儀表板</h1>
+    
+    <h2>系統總覽</h2>
+    <p>總職缺數量: <strong>{{ total_jobs }}</strong> 筆</p>
+    <p>API 服務狀態: <span class="status">{{ system_status }}</span></p>
+
+    <h2>🧑‍💻 會員列表</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>會員名稱 (或 Email)</th>
+                <th>註冊時間</th>
+                </tr>
+        </thead>
+        <tbody>
+            {% for member in members %}
+            <tr>
+                <td>{{ member.id }}</td>
+                <td>{{ member.email or member.username }}</td>
+                <td>{{ member.created_at or 'N/A' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>🔎 SQL 查詢工具 (DBA Only)</h2>
+
+    <form id="sql-query-form">
+        <textarea id="sql-query-input" rows="5" cols="80" placeholder="請輸入 SELECT 查詢語句，例如: SELECT * FROM members WHERE id = 1;"></textarea>
+        <br>
+        <button type="submit">執行查詢</button>
+    </form>
+
+    <h3 id="query-result-title" style="margin-top: 20px;">查詢結果:</h3>
+    <div id="sql-query-output">
+        <p>點擊「執行查詢」查看結果。</p>
+    </div>
+
+    <script>
+        document.getElementById('sql-query-form').addEventListener('submit', async function(e) {
+            e.preventDefault(); // 阻止表單默認提交行為
+            
+            const queryInput = document.getElementById('sql-query-input').value;
+            const outputDiv = document.getElementById('sql-query-output');
+            outputDiv.innerHTML = '<p>正在執行查詢...</p>'; // 顯示載入狀態
+    
+            try {
+                const response = await fetch('/admin/query', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ sql_query: queryInput })
+                });
+    
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    // 成功：渲染結果表格
+                    renderTable(data.headers, data.rows, outputDiv);
+                } else {
+                    // 失敗：顯示錯誤訊息
+                    outputDiv.innerHTML = `<p style="color: red;">錯誤: ${data.error || '未知錯誤'}</p>`;
+                }
+            } catch (error) {
+                outputDiv.innerHTML = `<p style="color: red;">網路錯誤: ${error.message}</p>`;
+            }
+        });
+    
+        // 輔助函式：將結果渲染為 HTML 表格
+        function renderTable(headers, rows, outputDiv) {
+            if (rows.length === 0) {
+                outputDiv.innerHTML = '<p>查詢結果為空。</p>';
+                return;
+            }
+    
+            let tableHtml = '<table border="1" style="width: 100%; border-collapse: collapse;">';
+            
+            // 表頭
+            tableHtml += '<thead><tr>';
+            headers.forEach(header => {
+                tableHtml += `<th style="padding: 8px; background-color: #f2f2f2;">${header}</th>`;
+            });
+            tableHtml += '</tr></thead>';
+    
+            // 表格內容
+            tableHtml += '<tbody>';
+            rows.forEach(row => {
+                tableHtml += '<tr>';
+                row.forEach(cell => {
+                    tableHtml += `<td style="padding: 8px;">${cell}</td>`;
+                });
+                tableHtml += '</tr>';
+            });
+            tableHtml += '</tbody></table>';
+    
+            outputDiv.innerHTML = tableHtml;
+        }
+    </script>
+
+</body>
+</html>
+

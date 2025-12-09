@@ -1,11 +1,9 @@
-// A. 設置 API 基礎 URL
-// 這是您的 FastAPI 服務的根地址
+// 設置 API 基礎 URL
+// FastAPI 服務的根地址
 const API_BASE_URL = 'http://127.0.0.1:8000'; 
 
-// -----------------------------------------------------------------------
 
-/**
- * 負責將取得的職缺資料顯示在網頁上
+ /* 負責將取得的職缺資料顯示在網頁上
  * @param {string} cityName - 原始的城市名稱 (例如 臺北市)
  * @param {Array<Object>} jobsData - 從 API 取得的職缺資料列表
 
@@ -20,9 +18,7 @@ async function fetchCityData(cityName) {
     window.location.href = newPageURL;
 }
 
-// -----------------------------------------------------------------------
-
-// C. 實作地圖點擊事件 (確保 DOM 載入完成後才執行)
+// 實作地圖點擊事件 (確保 DOM 載入完成後才執行)
 document.addEventListener('DOMContentLoaded', () => {
     // 獲取整個 SVG 容器 (假設這是 SVG 的根元素)
     const svgMap = document.querySelector('svg'); 
@@ -32,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return; 
     }
 
-    // 🚨 將點擊事件綁定到 SVG 根元素，處理所有點擊 🚨
+    // 將點擊事件綁定到 SVG 根元素，處理所有點擊
     svgMap.addEventListener('click', (event) => {
         // event.target 是實際被點擊的元素
         let targetElement = event.target;
