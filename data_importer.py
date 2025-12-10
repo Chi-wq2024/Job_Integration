@@ -8,9 +8,9 @@ from typing import List, Dict, Any
 # ⚠️ 替換成您的實際路徑和模型！
 # --- 假設這是您的資料庫連線工廠 ---
 # 您可能需要修改這裡來匹配您的專案結構
-from app.db.connector import db 
-from app.db.models.areas import Area 
-from app.db.models.jobs import Job
+from backend.db.connector import db 
+from backend.db.models.areas import Area 
+from backend.db.models.jobs import Job
 
 # --- 爬蟲產生的檔案列表 ---
 # 假設所有 Excel 檔案都在當前目錄

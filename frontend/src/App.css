@@ -1,0 +1,22 @@
+html, body {
+  background-color: #454343;
+  width: 100vw;
+  margin: 0;
+}
+
+.layout {
+  display: flex;           /* 左右排列 */
+  flex-direction: row;     /* 預設就是 row，但明寫更清楚 */
+  width: 100%;
+}
+
+.layout .map {             /* 左側地圖寬度 */
+  flex: 1;  
+  margin-right: 50px;
+}
+
+.layout .joblist {
+  width: 40%;              /* 右側職缺列表 */
+  margin-right: 20px;
+  padding: 20px;
+}
