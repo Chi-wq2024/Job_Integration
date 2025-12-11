@@ -15,12 +15,22 @@ class GetJobUseCase:
 
         data = {}
 
-        # 1. 獲取城市所在的地區ID
+        # 情況一: 使用者點擊地圖以搜尋地區中的職缺
         if "city" in parameter:
+            # 1. 獲取城市所在的地區ID
             area_id = GetJobUseCase._get_area_id(parameter)
             data.update({"area_id": area_id})
 
-        # 2. 獲取地區的所有工作
-        jobs = Job.get_jobs(**data)
+            # 2. 獲取地區的所有工作
+            jobs = Job.get_jobs(**data)
+
+        # 情況二: 使用者在輸入欄中輸入關鍵字進行搜尋
+        elif "search" in parameter:
+            keyword = parameter.get("search")
+            jobs = Job.get_jobs_by_keyword(keyword)
+
+        # 情況三: 使用者沒有進行任何操作
+        else:
+           jobs = Job.get_jobs(**data) 
 
         return jobs

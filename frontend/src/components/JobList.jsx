@@ -1,15 +1,10 @@
-import { useEffect, useState } from "react";
-import axios from 'axios';
+import React, { useState } from "react";
 import './JobList.css'
 
-function JobList() {
-  const [jobs, setJobs] = useState([]);
 
-  useEffect(() => {
-    axios.get("http://127.0.0.1:5000/jobs/台北市")
-      .then(res => setJobs(res.data.data))
-      .catch(err => console.error(err));
-  }, []);
+function JobList({title, jobs, count, onSearch}) {
+
+  const [keyword, setKeyword] = useState("");
 
   return (
     <div className="joblist">
@@ -19,15 +14,26 @@ function JobList() {
     </div>
 
     <div className="content">
-        <form action="">
-        <div className="search-box">
-            <input name="job" type="text" placeholder="輸入工作職稱、公司名、技能專長..."/>
-            <input type="submit" value="搜尋"/>
-        </div>
+        <form className="search-box" onSubmit={(e) => {
+            e.preventDefault();
+            onSearch(keyword);
+        }} method="get">
+        <input 
+            name="job" 
+            type="text" 
+            placeholder="輸入工作職稱、公司名、技能專長..." 
+            value={keyword} 
+            onChange={(e) => setKeyword(e.target.value)}
+        />
+        <input type="submit" value="搜尋"/>
         </form>
     </div>
 
-    <div class="jobs">
+    <div className="jobs">
+        <div className="jobs_title">
+            <h3 className="city">{title}</h3>
+            <h3 className="count">總共 {count} 筆資料</h3>
+        </div>
         {jobs.slice(0, 4).map((job, index) => (
         <div className="job" key={index}>
             <div className="job_title">

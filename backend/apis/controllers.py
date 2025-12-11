@@ -26,3 +26,15 @@ def get_jobs_in_area(query: dict)->dict:
     result = {"status": "success", "data": result}
 
     return result
+
+def get_jobs_with_keyword(query: dict)->dict:
+    from backend.apis.usecases.get_jobs.parameters import GetJobWithKeyword
+    from backend.apis.usecases.get_jobs.usecase import GetJobUseCase
+    from backend.apis.usecases.get_jobs.results import GetJobResult
+
+    parameters = GetJobWithKeyword().load(query)
+    jobs = GetJobUseCase().main(parameters)
+    result = GetJobResult().main(jobs)
+    result = {"status": "success", "data": result}
+    
+    return result

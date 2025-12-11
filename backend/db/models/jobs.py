@@ -72,7 +72,7 @@ class Job(DECLARATIVE_BASE):
         finding_jobs = db.session.query(cls.id).filter(
             or_(*conditions)
         ).all()
-        all_active_jobs_in_db = cls.get_all_active_jobs()
+        all_active_jobs_in_db = cls.get_jobs()
         deleted_jobs = [job for job in all_active_jobs_in_db if job.id not in finding_jobs]
 
         for job in deleted_jobs:
@@ -88,13 +88,18 @@ class Job(DECLARATIVE_BASE):
             query = query.filter(cls.area_id == kwargs.get("area_id"))
 
         return query.all()
-
+    
     @classmethod
-    def get_all_active_jobs(cls)->List["Job"]:
-        jobs = db.session.query(cls).filter(
-            cls.status == JobStatus.ACTIVE.value
+    def get_jobs_by_keyword(cls, keyword: str)->List["Job"]:
+        query = db.session.query(cls).filter(
+            or_(
+                cls.title.like(keyword),
+                cls.company.like(keyword),
+                cls.content.like(keyword)
+            )
         )
-        return jobs.all()
+
+        return query.all()
     
     @classmethod
     def insert_on_conflict_do_update(cls, jobs: list):
