@@ -53,7 +53,7 @@ def execute_sql_command(query: dict)->dict:
     from backend.apis.usecases.sql_query.parameters import QueryParams
     from backend.apis.usecases.sql_query.usecase import SQLQueryUseCase
     from backend.apis.usecases.sql_query.result import SQLQueryResult
-    print(query)
+
     parameters = QueryParams().load(query)
     execute_result = SQLQueryUseCase().main(parameters)
     result = SQLQueryResult().main(execute_result)

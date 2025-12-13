@@ -14,8 +14,8 @@ function AdminPage () {
   useEffect(() => {
     axios.get("http://127.0.0.1:5000/jobs")
       .then(res => {
-        setCount(res.data.data.length);
-        setActive(res.data.status);
+        setCount(res.data.data.length || 0);
+        setActive(res.data.status || "inactive");
       })
       .catch(err => console.error(err));
   }, []);
@@ -23,8 +23,8 @@ function AdminPage () {
   useEffect(() => {
     axios.get("http://127.0.0.1:5000/members")
       .then(res => {
-        setMembers(res.data.data);
-      }, [])
+        setMembers(res.data.data || []);
+      })
       .catch(err => console.error(err));
   })
 

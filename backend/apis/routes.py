@@ -34,6 +34,7 @@ def get_jobs():
         result = get_jobs_with_keyword(query)
     else:
         result = get_jobs_in_area(query)
+        
     return result
 
 @jobs_blueprint.get("/jobs/<city>")
@@ -58,6 +59,5 @@ def get_members():
 def execute_sql_query():
     from backend.apis.controllers import execute_sql_command
     query = request.get_json()
-    print(query)
     result = execute_sql_command(query)
     return result
