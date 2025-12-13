@@ -1,0 +1,48 @@
+import React, { useState, useEffect } from "react";
+import axios from 'axios';
+
+import "./AdminPage.css";
+import DashboardDigest from "../components/DashboardDigest"
+import MemberList from "../components/MemberList"
+import SqlCommand from "../components/SqlCommand"
+
+function AdminPage () {
+  const [job_count, setCount] = useState(0);
+  const [api_active, setActive] = useState("inactive")
+  const [members, setMembers] = useState([])
+
+  useEffect(() => {
+    axios.get("http://127.0.0.1:5000/jobs")
+      .then(res => {
+        setCount(res.data.data.length);
+        setActive(res.data.status);
+      })
+      .catch(err => console.error(err));
+  }, []);
+
+  useEffect(() => {
+    axios.get("http://127.0.0.1:5000/members")
+      .then(res => {
+        setMembers(res.data.data);
+      }, [])
+      .catch(err => console.error(err));
+  })
+
+  return (
+    <div style={{ margin: "20px", fontFamily: "Arial, sans-serif" }}>
+      <h1>📋 系統管理儀表板</h1>
+
+      <h2>系統總覽</h2>
+        <DashboardDigest job_count={job_count} api_active={api_active}/>
+
+      <h2>🧑‍💻 會員列表</h2>
+        <MemberList members={members}/>
+
+      <h2>🔎 SQL 查詢工具 (DBA Only)</h2>
+        <SqlCommand/>
+
+    </div>
+  );
+};
+
+export default AdminPage;

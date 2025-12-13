@@ -1,0 +1,34 @@
+{
+  "hash": "daab7663",
+  "configHash": "adaf351a",
+  "lockfileHash": "161c43bd",
+  "browserHash": "1fac1051",
+  "optimized": {
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "dbffa008",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "4e9e708f",
+      "needsInterop": true
+    },
+    "axios": {
+      "src": "../../node_modules/axios/index.js",
+      "file": "axios.js",
+      "fileHash": "95fb1971",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-3KQLOBNZ": {
+      "file": "chunk-3KQLOBNZ.js"
+    },
+    "chunk-HKJ2B2AA": {
+      "file": "chunk-HKJ2B2AA.js"
+    }
+  }
+}

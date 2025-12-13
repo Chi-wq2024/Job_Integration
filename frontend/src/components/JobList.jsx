@@ -1,0 +1,57 @@
+import React, { useState } from "react";
+import './JobList.css'
+
+
+function JobList({title, jobs, count, onSearch}) {
+
+  const [keyword, setKeyword] = useState("");
+
+  return (
+    <div className="joblist">
+    <div className="title">
+        <h1>TAIWAN</h1>
+        <h1>Job Market Distribution Map</h1>
+    </div>
+
+    <div className="content">
+        <form className="search-box" onSubmit={(e) => {
+            e.preventDefault();
+            onSearch(keyword);
+        }} method="get">
+        <input 
+            name="job" 
+            type="text" 
+            placeholder="輸入工作職稱、公司名、技能專長..." 
+            value={keyword} 
+            onChange={(e) => setKeyword(e.target.value)}
+        />
+        <input type="submit" value="搜尋"/>
+        </form>
+    </div>
+
+    <div className="jobs">
+        <div className="jobs_title">
+            <h3 className="city">{title}</h3>
+            <h3 className="count">總共 {count} 筆資料</h3>
+        </div>
+        {jobs.slice(0, 4).map((job, index) => (
+        <div className="job" key={index}>
+            <div className="job_title">
+            <a href={job.link} target="_blank" rel="noopener noreferrer">
+                {job.title}
+            </a>
+            </div>
+            <div className="company">{job.company}</div>
+            <div>
+            <span className="address">{job.address}</span>
+            <span className="salary">{job.salary}</span>
+            </div>
+        </div>
+        ))}
+        <div>{">>> 查看更多職缺"}</div>
+    </div>
+    </div>
+  )
+}
+
+export default JobList;
