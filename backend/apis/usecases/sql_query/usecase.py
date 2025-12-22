@@ -1,4 +1,4 @@
-from backend.db.sql_helper import SQLHelper
+from db.sql_helper import SQLHelper
 
 class SQLQueryUseCase:
     def main(self, parameters: dict):

@@ -1,8 +1,8 @@
 from typing import List
 
-from backend.db.connector import db
-from backend.db.models.jobs import Job
-from backend.db.models.members import Member
+from db.connector import db
+from db.models.jobs import Job
+from db.models.members import Member
 
 
 class GetMemberUseCase:

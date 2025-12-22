@@ -1,7 +1,7 @@
 from typing import Optional
 
-from backend.db.models.jobs import Job
-from backend.db.models.areas import Area
+from db.models.jobs import Job
+from db.models.areas import Area
 
 class GetJobUseCase:
 

@@ -1,7 +1,7 @@
 from apscheduler.schedulers.blocking import BlockingScheduler
 
-from backend.schedulers.usecases.scraper_of_104.usecase import Scraper104Usecase
-from backend.schedulers.usecases.scraper_of_1111.usecase import Scraper1111Usecase
+from schedulers.usecases.scraper_of_104.usecase import Scraper104Usecase
+from schedulers.usecases.scraper_of_1111.usecase import Scraper1111Usecase
 
 def scraper_of_104():
     usecase = Scraper104Usecase()

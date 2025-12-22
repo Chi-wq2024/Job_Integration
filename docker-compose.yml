@@ -1,0 +1,27 @@
+networks:
+  job_market_network:
+
+services:
+  backend:
+    build:
+      context: ./backend
+    image: backend
+    env_file:
+      - .env
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_ENV: production
+    networks:
+      - job_market_network
+
+  frontend:
+    build:
+      context: ./frontend
+    image: frontend
+    networks:
+      - job_market_network
+    ports:
+      - "80:80"
+    depends_on:
+      - backend

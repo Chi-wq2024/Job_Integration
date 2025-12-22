@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, UniqueConstraint
-from backend.db.connector import DECLARATIVE_BASE, db
+from db.connector import DECLARATIVE_BASE, db
 
 
 class Area(DECLARATIVE_BASE):

@@ -5,10 +5,10 @@ from flask import Flask
 from flask_cors import CORS
 
 # 🔑 auth blueprint
-from backend.apis.auth import auth_bp
+from apis.auth import auth_bp
 
 # 既有功能
-from backend.apis.routes import (
+from apis.routes import (
     areas_blueprint, 
     jobs_blueprint,
     members_blueprint,

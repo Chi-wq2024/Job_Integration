@@ -1,5 +1,7 @@
 import React, {useState } from "react";
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 function SqlCommand () {
 
   const [loading, setLoading] = useState(false);
@@ -13,7 +15,7 @@ function SqlCommand () {
     
     // 2. 向後端發送請求
     try {
-      const res = await fetch("http://127.0.0.1:5000/query", {
+      const res = await fetch(`${API_BASE}/query`, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({sql_query: sqlQuery})
