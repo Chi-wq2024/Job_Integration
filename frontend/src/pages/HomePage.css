@@ -1,13 +1,24 @@
 html, body {
-  background-color: #454343;
-  width: 100vw;
   margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: #454343;
 }
 
+/* ✅ 整頁：上下排（內容區在上，footer 在下） */
 .layout {
-  display: flex;           /* 左右排列 */
-  flex-direction: row;     /* 預設就是 row，但明寫更清楚 */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ✅ 主內容：左右排（地圖 + joblist） */
+.main-content {
+  display: flex;
+  flex-direction: row;
   width: 100%;
+  flex: 1;
 }
 
 .layout .map {             /* 左側地圖寬度 */
@@ -19,4 +30,82 @@ html, body {
   width: 40%;              /* 右側職缺列表 */
   margin-right: 20px;
   padding: 20px;
+}
+
+/* --- 1. 登入提示 Modal (詢問視窗) 樣式 --- */
+
+.login-prompt-modal {
+  position: fixed;            /* 讓 Modal 相對於視窗固定不動 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* 半透明遮罩，使背景變暗 */
+  display: flex;
+  justify-content: center;    /* 水平置中 Modal 內容 */
+  align-items: center;        /* 垂直置中 Modal 內容 */
+  z-index: 9999;              /* 極高的層級，確保它覆蓋所有內容 */
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 400px;
+}
+
+.modal-actions {
+  margin-top: 20px;
+}
+
+.btn-yes {
+  background-color: #007bff; /* 藍色按鈕 */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+  margin-right: 15px;
+}
+
+.btn-no {
+  background-color: #f1f1f1;
+  color: #333;
+  padding: 10px 20px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+
+/* --- 2. 歡迎訊息 (右上角彈出通知) 樣式 --- */
+
+.welcome-message {
+  position: absolute;         /* 相對於最近的定位父元件 (.layout) 定位 */
+  top: 20px;                  /* 距離頂部 20px */
+  right: 20px;                /* 距離右側 20px */
+  background-color: #4CAF50;  /* 綠色背景 */
+  color: white;
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-size: 1.1em;
+  font-weight: bold;
+  z-index: 100;               /* 確保它顯示在地圖和列表之上 */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  /* 增加一個滑入動畫，讓訊息出現更平滑 */
+  animation: slideIn 0.5s ease-out; 
+}
+
+@keyframes slideIn {
+  from {
+      opacity: 0;
+      transform: translateX(100%); /* 從右側完全隱藏處開始 */
+  }
+  to {
+      opacity: 1;
+      transform: translateX(0); /* 滑動到最終位置 */
+  }
 }
