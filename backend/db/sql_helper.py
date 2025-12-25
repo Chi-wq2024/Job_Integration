@@ -1,6 +1,6 @@
 import psycopg2
 
-from backend.config import config
+from config import config
 
 class SQLConnector:
     @classmethod
@@ -23,7 +23,11 @@ class SQLHelper:
                 cursor.execute(sql_command)
                 result = {
                     "success": True,
-                    "data": cursor.fetchall()
+                    "data": {
+                        "rows": cursor.rowcount,
+                        "headers": [col[0] for col in cursor.description],
+                        "data":cursor.fetchall()
+                    }
                 }
                 return result
         except Exception as err:

@@ -1,7 +1,7 @@
 from typing import List
 from marshmallow import Schema
 
-from backend.db.models.jobs import Job
+from db.models.jobs import Job
 
 class GetJobResult:
 

@@ -1,7 +1,7 @@
 from dataclasses import asdict, dataclass
 from marshmallow import Schema, fields, post_load
 
-from backend.db.models.areas import Area
+from db.models.areas import Area
 
 # 這個檔案負責將 104人力銀行的爬蟲結果進行結構化定義
 class ScraperParameter:

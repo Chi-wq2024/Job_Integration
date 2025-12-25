@@ -1,4 +1,4 @@
-from backend.db.sql_helper import SQLHelper
+from db.sql_helper import SQLHelper
 
 class SQLQueryUseCase:
     def main(self, parameters: dict):
@@ -8,7 +8,7 @@ class SQLQueryUseCase:
         if not sql_command:
             result = {
                 "success": True,
-                "data": []
+                "data": {}
             }
         elif sql_command.lower().strip().startswith("select"):
             result = sql_helper.query(sql_command)
@@ -19,5 +19,5 @@ class SQLQueryUseCase:
                 "success": False,
                 "message": "Command is not valid."
             }
-
+        
         return result

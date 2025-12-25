@@ -1,8 +1,8 @@
 from bs4 import BeautifulSoup
 import requests
 
-from backend.db.models.jobs import Job
-from backend.schedulers.usecases.scraper_of_1111.result import ScraperResultSchema
+from db.models.jobs import Job
+from schedulers.usecases.scraper_of_1111.result import ScraperResultSchema
 
 
 class Scraper1111Usecase:

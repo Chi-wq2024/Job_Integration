@@ -6,27 +6,29 @@ import DashboardDigest from "../components/DashboardDigest"
 import MemberList from "../components/MemberList"
 import SqlCommand from "../components/SqlCommand"
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 function AdminPage () {
   const [job_count, setCount] = useState(0);
   const [api_active, setActive] = useState("inactive")
   const [members, setMembers] = useState([])
 
   useEffect(() => {
-    axios.get("http://127.0.0.1:5000/jobs")
+    axios.get(`${API_BASE}/api/jobs`)
       .then(res => {
-        setCount(res.data.data.length);
-        setActive(res.data.status);
+        setCount(res.data.data.length || 0);
+        setActive(res.data.status || "inactive");
       })
       .catch(err => console.error(err));
   }, []);
 
   useEffect(() => {
-    axios.get("http://127.0.0.1:5000/members")
+    axios.get(`${API_BASE}/api/members`)
       .then(res => {
-        setMembers(res.data.data);
-      }, [])
+        setMembers(res.data.data || []);
+      })
       .catch(err => console.error(err));
-  })
+  }, [])
 
   return (
     <div style={{ margin: "20px", fontFamily: "Arial, sans-serif" }}>

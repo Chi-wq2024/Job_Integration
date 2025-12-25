@@ -1,10 +1,12 @@
 import React, {useState } from "react";
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 function SqlCommand () {
 
-  const [sqlQuery, setSqlQuery] = useState("");
   const [loading, setLoading] = useState(false);
-  const [queryResult, setQueryResult] = useState(null);
+  const [sqlQuery, setSqlQuery] = useState("");
+  const [queryResult, setQueryResult] = useState({});
   const [errorMsg, setErrorMsg] = useState("")
 
   const typeSQLCommand = async () => {
@@ -13,13 +15,19 @@ function SqlCommand () {
     
     // 2. 向後端發送請求
     try {
-      const res = await fetch("http://127.0.0.1:5000/query", {
+      const res = await fetch(`${API_BASE}/query`, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({sql_query: sqlQuery})
       })
       const data = await res.json();
-      setQueryResult(data.data);
+
+      if (data.success === "fail") {
+        setErrorMsg(data.reason || "未知錯誤")
+      }else{
+        setQueryResult(data);
+      }
+
     } catch (err) {
       setErrorMsg(err || "未知錯誤")
     }
@@ -53,28 +61,23 @@ function SqlCommand () {
         {/* 如果發生錯誤，就顯示"查詢錯誤" */}
         {errorMsg && <p style={{ color: "red" }}>錯誤：{errorMsg}</p>}
 
-        {!loading && queryResult !== null && (
-          queryResult.rows.length === 0 ? (
+        {!loading && queryResult.status === "success" && (
+          queryResult.data.row === 0 ? (
             <p>查詢結果為空。</p>
           ):(
             <table className="query_result_table">
               <thead>
                 <tr>
-                    {queryResult.headers.map((header) => (
-                      <th className="record" key={header}>
-                        {header}
-                      </th>
-                    ))}
+                    {queryResult.data.headers.map((header) => {
+                      return <th key={header}>{header}</th>;
+                    })}
                 </tr>
               </thead>
-
               <tbody>
-                {queryResult.rows.map((row, index) => (
-                  <tr key={index}>
-                    {row.map((cell, i) => (
-                      <td key={i} style={{ padding: "8px" }}>
-                        {cell}
-                      </td>
+                {queryResult.data.data.map((record, rowIndex) => (
+                  <tr key={rowIndex}>
+                    {record.map((col, colIndex) => (
+                      <td key={colIndex}>{col}</td>
                     ))}
                   </tr>
                 ))}

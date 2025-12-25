@@ -6,12 +6,14 @@ import './HomePage.css'
 import TaiwanMap from "../components/TaiwanMap";
 import JobList from '../components/JobList';
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 import LoginPrompt from "../components/LoginPrompt";
 import EmailLoginModal from "../components/EmailLoginModal";
 
 import SiteFooter from "../components/SiteFooter"; // ✅新增
 
-const FLASK_LOGIN_URL = 'http://localhost:5000/auth/login';
+const FLASK_LOGIN_URL = `${API_BASE}/auth/login`;
 
 function HomePage () {
   const [jobs, setJobs] = useState([]);
@@ -41,10 +43,10 @@ function HomePage () {
 
   const cityClick = async (city) => {
     try {
-      const res = await fetch(`http://127.0.0.1:5000/jobs/${city}`);
-      const data = await res.json();
-      setJobs(data.data);
-      setCount(data.data.length);
+      const res = await axios.get(`${API_BASE}/api/jobs/${city}`);
+
+      setJobs(res.data.data);
+      setCount(res.data.data.length);
       setTitle(`${city} 的最新職缺資訊`);
 
     } catch (err) {
@@ -54,11 +56,10 @@ function HomePage () {
 
   const searchJobs = async (keyword) => {
     try {
-      const res = await fetch(`http://127.0.0.1:5000/jobs?search=${keyword}`);
-      const data = await res.json();
+      const res = await axios.get(`${API_BASE}/api/jobs?search=${keyword}`);
 
-      setJobs(data.data);
-      setCount(data.data.length);
+      setJobs(res.data.data);
+      setCount(res.data.data.length);
       setTitle(`${keyword} 相關職缺資訊`);
     }catch (err) {
       console.log(`搜尋職缺失敗，失敗原因: ${err}`);
@@ -66,7 +67,7 @@ function HomePage () {
   }
 
   useEffect(() => {
-    axios.get("http://127.0.0.1:5000/jobs")
+    axios.get(`${API_BASE}/api/jobs`)
       .then(res => {
         setJobs(res.data.data);
         setCount(res.data.data.length);

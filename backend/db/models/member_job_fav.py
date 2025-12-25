@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, ForeignKey, DateTime, func
 from sqlalchemy.orm import relationship
-from backend.db.connector import DECLARATIVE_BASE
+from db.connector import DECLARATIVE_BASE
 
 class MemberJobFavorite(DECLARATIVE_BASE):
     __tablename__ = 'member_job_favorites'

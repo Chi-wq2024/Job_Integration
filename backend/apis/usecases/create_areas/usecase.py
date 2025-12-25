@@ -1,4 +1,4 @@
-from backend.db.models.areas import Area
+from db.models.areas import Area
 
 
 class CreateAreaUseCase:

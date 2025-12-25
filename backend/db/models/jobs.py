@@ -5,8 +5,8 @@ from sqlalchemy import Enum as SAEnum
 from sqlalchemy.orm import relationship, backref
 from sqlalchemy.dialects.postgresql import insert
 
-from backend.db.connector import DECLARATIVE_BASE
-from backend.db.connector import db
+from db.connector import DECLARATIVE_BASE
+from db.connector import db
 
 class JobStatus(Enum):
     ACTIVE = "active"         # 在人力銀行上仍然存在

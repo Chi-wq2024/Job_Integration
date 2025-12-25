@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, DateTime, func
 from sqlalchemy.orm import relationship
-from backend.db.connector import DECLARATIVE_BASE
+from db.connector import DECLARATIVE_BASE
 
 class Member(DECLARATIVE_BASE):
     __tablename__ = 'members'

@@ -1,6 +1,6 @@
 from typing import List
 
-from backend.db.models.members import Member
+from db.models.members import Member
 
 class GetMemberResult:
 

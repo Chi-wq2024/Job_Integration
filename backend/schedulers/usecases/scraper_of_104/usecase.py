@@ -1,7 +1,7 @@
 import requests
 
-from backend.db.models.jobs import Job
-from backend.schedulers.usecases.scraper_of_104.result import ScraperParameter
+from db.models.jobs import Job
+from schedulers.usecases.scraper_of_104.result import ScraperParameter
 
 class Scraper104Usecase:
 
