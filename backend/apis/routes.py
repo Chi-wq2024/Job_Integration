@@ -10,7 +10,7 @@ jobs_blueprint = Blueprint("jobs", __name__)
 members_blueprint = Blueprint("members", __name__)
 admin_blueprint = Blueprint("admin", __name__)
 
-@areas_blueprint.post("/areas")
+@areas_blueprint.post("/api/areas")
 def create_area():
     from apis.controllers import create_area_controller
 
@@ -18,7 +18,7 @@ def create_area():
     result = create_area_controller(query)
     return result
 
-@jobs_blueprint.get("/jobs")
+@jobs_blueprint.get("/api/jobs")
 def get_jobs():
     """
     這個路徑處理兩種情況:
@@ -37,7 +37,7 @@ def get_jobs():
         
     return result
 
-@jobs_blueprint.get("/jobs/<city>")
+@jobs_blueprint.get("/api/jobs/<city>")
 def get_jobs_in_city(city):
     """當使用者點擊特定區域時，會找到資料庫中該區域的職缺"""
     from apis.controllers import get_jobs_in_area
@@ -47,7 +47,7 @@ def get_jobs_in_city(city):
     return result
 
 # 範例路由：顯示所有會員列表
-@members_blueprint.get("/members")
+@members_blueprint.get("/api/members")
 def get_members():
     """獲取會員列表"""
     from apis.controllers import get_members
@@ -55,7 +55,7 @@ def get_members():
     return result
 
 # 新增 SQL 查詢執行路由
-@admin_blueprint.post("/query")
+@admin_blueprint.post("/api/query")
 def execute_sql_query():
     from apis.controllers import execute_sql_command
     query = request.get_json()

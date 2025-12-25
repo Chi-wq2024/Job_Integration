@@ -1,10 +1,15 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import './JobList.css'
 
 
 function JobList({title, jobs, count, onSearch}) {
 
   const [keyword, setKeyword] = useState("");
+  const navigate = useNavigate();
+  const handleViewAll = () => {
+    navigate("/jobs", { state: { jobs }})
+  }
 
   return (
     <div className="joblist">
@@ -48,7 +53,7 @@ function JobList({title, jobs, count, onSearch}) {
             </div>
         </div>
         ))}
-        <div>{">>> 查看更多職缺"}</div>
+        <div className="view_all" onClick={handleViewAll}>{">>> 查看更多職缺"}</div>
     </div>
     </div>
   )
