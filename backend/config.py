@@ -12,10 +12,10 @@ class Config:
             # 1. 讀取 config.json 內容
             with open("config.json") as f:
                 config_data: dict = json.load(f)
-                print(config_data)
             
             # 2. 取得指定環境的設定
             env_config: dict = config_data.get(env, {})
+            print(env_config)
 
             # 3. 將 JSON 內容設定成環境變數
             for key, value in env_config.items():
@@ -29,5 +29,8 @@ class Config:
         self.DB_PORT = int(os.environ.get("DB_PORT"))
         self.DB_NAME = os.environ.get("DB_NAME")
         self.DB_ECHO = os.environ.get("DB_ECHO") == "true"
+        self.JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY")
+        self.JWT_ALGORITHM = os.environ.get("JWT_ALGORITHM")
+        self.JWT_EXPIRE_DAYS = int(os.environ.get("JWT_EXPIRE_DAYS", 7))
 
 config = Config(os.getenv("FLASK_ENV", "local"))

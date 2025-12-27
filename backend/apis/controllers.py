@@ -60,3 +60,34 @@ def execute_sql_command(query: dict)->dict:
 
     return result
 
+def login(query: dict)->dict:
+    """使用者登入"""
+    from apis.usecases.login.parameters import LoginParam
+    from apis.usecases.login.usecase import LoginUsecase
+    from apis.usecases.login.result import LoginResult
+
+    parameters = LoginParam().load(query)
+    raw_result = LoginUsecase().main(parameters)
+    result = LoginResult().main(raw_result)
+
+    return result
+
+def register(query: dict)->dict:
+    """使用者註冊"""
+    from apis.usecases.register.parameters import RegisterParam
+    from apis.usecases.register.usecase import RegisterUsecase
+    from apis.usecases.register.result import RegisterResult
+
+    parameters = RegisterParam().load(query)
+    raw_result = RegisterUsecase().main(parameters)
+    result = RegisterResult().main(raw_result)
+
+    return result
+
+def get_user_info(token: str)->dict:
+    """獲取使用者資訊"""
+    from apis.usecases.get_user_info.usecase import GetUserInfoUsecase
+
+    result = GetUserInfoUsecase().main(token)
+
+    return result

@@ -17,8 +17,8 @@ function MemberList ({members}) {
           {members.map((member) => (
             <tr key={member.id}>
               <td>{member.id}</td>
-              <td>{member.email}</td>
               <td>{member.username}</td>
+              <td>{member.email}</td>
               <td>{member.created_at || "N/A"}</td>
             </tr>
           ))}

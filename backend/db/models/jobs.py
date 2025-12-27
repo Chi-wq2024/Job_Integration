@@ -32,10 +32,6 @@ class Job(DECLARATIVE_BASE):
     # 建立與會員的多對多關係，透過 MemberJobFavorite 表連接
     member_favorites = relationship("MemberJobFavorite", back_populates="job")
 
-    @staticmethod
-    def insert_job(**kwargs):
-        db.session.add(Job(**kwargs))
-
     status = Column(
         SAEnum(
             JobStatus, 
@@ -46,6 +42,11 @@ class Job(DECLARATIVE_BASE):
         nullable=False, 
         default=JobStatus.ACTIVE.value
     )
+
+    @staticmethod
+    def insert_job(**kwargs):
+        db.session.add(Job(**kwargs))
+        db.session.commit()
 
     @classmethod
     def delete_missing_jobs(cls, jobs: list):

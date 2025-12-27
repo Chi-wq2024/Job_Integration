@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, DateTime, func
 from sqlalchemy.orm import relationship
-from db.connector import DECLARATIVE_BASE
+from db.connector import DECLARATIVE_BASE, db
 
 class Member(DECLARATIVE_BASE):
     __tablename__ = 'members'
@@ -14,3 +14,13 @@ class Member(DECLARATIVE_BASE):
     
     # 建立與職缺的多對多關係，透過 MemberJobFavorite 表連接
     job_favorites = relationship("MemberJobFavorite", back_populates="member")
+
+    @staticmethod
+    def insert_member(**kwargs):
+        new_member = Member(**kwargs)
+        db.session.add(new_member)
+        db.session.commit()
+
+    @staticmethod
+    def get_member_by_email(email: str):
+        return db.session.query(Member).filter(Member.email == email).first()

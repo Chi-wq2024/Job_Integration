@@ -6,14 +6,14 @@ html, body {
   background-color: #454343;
 }
 
-/* ✅ 整頁：上下排（內容區在上，footer 在下） */
+/* 整頁：上下排（內容區在上，footer 在下） */
 .layout {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* ✅ 主內容：左右排（地圖 + joblist） */
+/* 主內容：左右排（地圖 + joblist） */
 .main-content {
   display: flex;
   flex-direction: row;
