@@ -1,12 +1,13 @@
 from enum import Enum
-from typing import List
-from sqlalchemy import Column, ForeignKey, Integer, String, Text, and_, or_
+from typing import List, Optional
+from sqlalchemy import Column, ForeignKey, Integer, String, Text, and_, or_, case
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy.orm import relationship, backref
 from sqlalchemy.dialects.postgresql import insert
 
 from db.connector import DECLARATIVE_BASE
 from db.connector import db
+from db.models.member_job_fav import MemberJobFavorite
 
 class JobStatus(Enum):
     ACTIVE = "active"         # 在人力銀行上仍然存在
@@ -83,16 +84,51 @@ class Job(DECLARATIVE_BASE):
 
     @classmethod
     def get_jobs(cls, **kwargs)->List["Job"]:
-        query = db.session.query(cls).filter(cls.status == JobStatus.ACTIVE.value)
+        
+        if "user_id" in kwargs:
+            user_id = kwargs.get("user_id")
+            query = db.session.query(
+                cls,
+                case(
+                    (MemberJobFavorite.id.isnot(None), True), 
+                    else_=False
+                ).label("like") 
+            ).outerjoin(
+                MemberJobFavorite, 
+                and_(
+                    MemberJobFavorite.member_id == user_id,
+                    MemberJobFavorite.job_id == cls.id
+                )
+            )
+        else:
+            query = db.session.query(cls)
 
         if "area_id" in kwargs:
             query = query.filter(cls.area_id == kwargs.get("area_id"))
 
-        return query.all()
+        return query.filter(cls.status == JobStatus.ACTIVE.value).all()
     
     @classmethod
-    def get_jobs_by_keyword(cls, keyword: str)->List["Job"]:
-        query = db.session.query(cls).filter(
+    def get_jobs_by_keyword(cls, keyword: str, user_id: Optional[int])->List["Job"]:
+
+        if user_id:
+            query = db.session.query(
+                cls,
+                case(
+                    (MemberJobFavorite.id.isnot(None), True), 
+                    else_=False
+                ).label("like") 
+            ).outerjoin(
+                MemberJobFavorite, 
+                and_(
+                    MemberJobFavorite.member_id == user_id,
+                    MemberJobFavorite.job_id == cls.id
+                )
+            )
+        else:
+            query = db.session.query(cls)
+
+        query = query.filter(
             or_(
                 cls.title.like(keyword),
                 cls.company.like(keyword),

@@ -1,7 +1,10 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from 'axios';
+
 import './JobList.css'
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
 
 function JobList({title, jobs, count, onSearch}) {
 
@@ -41,16 +44,19 @@ function JobList({title, jobs, count, onSearch}) {
         </div>
         {jobs.slice(0, 4).map((job, index) => (
         <div className="job" key={index}>
-            <div className="job_title">
-            <a href={job.link} target="_blank" rel="noopener noreferrer">
-                {job.title}
-            </a>
+            <div className="job_info">
+                <div className="job_title">
+                    <a href={job.link} target="_blank" rel="noopener noreferrer">
+                        {job.title}
+                    </a>
+                </div>
+                <div className="company">{job.company}</div>
+                <div>
+                    <span className="address">{job.address}</span>
+                    <span className="salary">{job.salary}</span>
+                </div>
             </div>
-            <div className="company">{job.company}</div>
-            <div>
-            <span className="address">{job.address}</span>
-            <span className="salary">{job.salary}</span>
-            </div>
+            <div className="favorite" onClick={handleFavorite}>{job.like ? "❤️" : "♡"}</div>
         </div>
         ))}
         <div className="view_all" onClick={handleViewAll}>{">>> 查看更多職缺"}</div>

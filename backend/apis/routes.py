@@ -30,6 +30,8 @@ def get_jobs():
     from apis.controllers import get_jobs_with_keyword
 
     query = request.args.to_dict()
+    raw_token = request.headers.get("Authorization")
+    query.update({"token": raw_token})
 
     if "search" in query.keys():
         result = get_jobs_with_keyword(query)
@@ -42,8 +44,8 @@ def get_jobs():
 def get_jobs_in_city(city):
     """當使用者點擊特定區域時，會找到資料庫中該區域的職缺"""
     from apis.controllers import get_jobs_in_area
-
-    query = {"city": city}
+    raw_token = request.headers.get("Authorization")
+    query = {"token": raw_token, "city": city}
     result = get_jobs_in_area(query)
     return result
 

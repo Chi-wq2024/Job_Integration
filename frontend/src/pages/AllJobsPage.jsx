@@ -3,7 +3,7 @@ import './AllJobsPage.css'
 
 function AllJobsPage() {
   const location = useLocation();
-	const jobs = location.state?.jobs || [];
+  const jobs = location.state?.jobs || [];
 
 	return (
 		<div>
@@ -11,16 +11,19 @@ function AllJobsPage() {
 			<ul>
 				{jobs.map(job => (
 					<div className="job" key={job.id}>
-						<div className="job_title">
-						<a href={job.link} target="_blank" rel="noopener noreferrer">
-							{job.title}
-						</a>
+						<div className="job_info">
+							<div className="job_title">
+								<a href={job.link} target="_blank" rel="noopener noreferrer">
+									{job.title}
+								</a>
+							</div>
+							<div className="company">{job.company}</div>
+							<div>
+								<span className="address">{job.address}</span>
+								<span className="salary">{job.salary}</span>
+							</div>
 						</div>
-						<div className="company">{job.company}</div>
-						<div>
-						<span className="address">{job.address}</span>
-						<span className="salary">{job.salary}</span>
-						</div>
+						<div className="favorite">{job.like ? "❤️" : "♡"}</div>
 					</div>
 				))}
 			</ul>
