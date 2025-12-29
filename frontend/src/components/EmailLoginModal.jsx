@@ -3,12 +3,12 @@ import "./EmailLoginModal.css";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL;
 
-function EmailLoginModal({ show }) {
+function EmailLoginModal({ userState, show }) {
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
-  const [mode, setMode] = useState("logout");
+  const [mode, setMode] = useState(userState);
 
   if (!show) return null;
 
@@ -43,14 +43,13 @@ function EmailLoginModal({ show }) {
       }
     );
     const data = await res.json();
-    console.log(data);
 
     if (data.success && data.token) {
       let token = data.token;
       localStorage.setItem("authToken", token);
       setMode("login");
       alert("登入成功!");
-      // window.location.reload();
+      window.location.reload();
     } else if (data.success && data.message === "Email not found.") {
       setMode("register");
     } else {

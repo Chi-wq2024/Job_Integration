@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from 'axios';
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { jwtDecode } from "jwt-decode";
 
 import './HomePage.css'
 import TaiwanMap from "../components/TaiwanMap";
@@ -12,9 +13,20 @@ import SiteFooter from "../components/SiteFooter";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL;
 
+const isTokenExpired = (token) => {
+  try { 
+    const decoded = jwtDecode(token); 
+    return decoded.exp < Date.now() / 1000; 
+  } catch { 
+    return true; 
+  }
+}
+
 function HomePage () {
   const [status, setStatus] = useState(() => {
-    return localStorage.getItem("authToken") ? "login" : "logout";
+    const token = localStorage.getItem("authToken");
+    const isTokenAvailable = token? !isTokenExpired(token): false;
+    return isTokenAvailable ? "login" : "logout";
   });
   const [showLoginPrompt, setShowLoginPrompt] = useState(()=>{
     return status === "logout" ? true : false;
@@ -72,9 +84,10 @@ function HomePage () {
   }
 
   useEffect(() => {
-    console.log(status);
+
+    const token = localStorage.getItem("authToken");
+
     if (status === "login") {
-      const token = localStorage.getItem("authToken");
       axios.get(`${API_BASE}/api/user`, {
         headers: {
           Authorization: `Bearer ${token}`
@@ -91,18 +104,15 @@ function HomePage () {
                 height: "100px"
               }
             });
-          } else {
-            localStorage.removeItem("authToken");
-            setStatus("logout");
-            setShowLoginPrompt(true);
           }
-          
         })
-    };
+    } else if (status == "logout" && token) {
+      localStorage.removeItem("authToken");
+    }
 
     axios.get(`${API_BASE}/api/jobs`, {
       headers: {
-        Authorization: localStorage.getItem("authToken") ? `Bearer ${localStorage.getItem("authToken")}` : ""
+        Authorization: token ? `Bearer ${token}` : ""
       }
     })
       .then(res => {
@@ -125,10 +135,10 @@ function HomePage () {
       <LoginPrompt show={showLoginPrompt} onYes={onYes} onNo={onNo} />
   
       {/* Email 登入視窗 */}
-      <EmailLoginModal show={showEmailLoginModal} />
+      <EmailLoginModal userState={status} show={showEmailLoginModal} />
   
       {/* Footer 放在頁面最底 */}
-      <SiteFooter />
+      <SiteFooter userState={status}/>
     </div>
   );
 }

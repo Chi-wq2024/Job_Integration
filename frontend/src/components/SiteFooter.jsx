@@ -1,7 +1,13 @@
 import React from "react";
 import "./SiteFooter.css";
 
-export default function SiteFooter() {
+export default function SiteFooter({ userState }) {
+
+  const clickLogout = () => {
+    localStorage.removeItem("authToken");
+    window.location.reload();
+  }
+
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
@@ -15,6 +21,7 @@ export default function SiteFooter() {
           <a className="footer-link" href="/admin">
             前往儀表板 →
           </a>
+          <div className="footer-link" onClick={clickLogout}>{ userState === "login"? "登出 →": ""}</div>
         </div>
 
         {/* 中欄：專題資訊 */}

@@ -45,6 +45,7 @@
   .footer-link {
     color: #9fc9ff;
     text-decoration: none;
+    cursor: pointer;
   }
   
   .footer-link:hover {
@@ -58,6 +59,10 @@
     text-align: center;
     font-size: 0.85rem;
     opacity: 0.6;
+  }
+
+  .logout {
+    cursor: pointer;
   }
 
   /* 手機版：三欄改一欄 */
