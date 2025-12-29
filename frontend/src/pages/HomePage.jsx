@@ -26,7 +26,13 @@ function HomePage () {
 
   const cityClick = async (city) => {
     try {
-      const res = await axios.get(`${API_BASE}/api/jobs/${city}`);
+      const res = await axios.get(`${API_BASE}/api/jobs/${city}`,
+        {
+          headers: {
+            Authorization: localStorage.getItem("authToken") ? `Bearer ${localStorage.getItem("authToken")}` : ""
+          }
+        }
+      );
 
       setJobs(res.data.data);
       setCount(res.data.data.length);
@@ -39,7 +45,13 @@ function HomePage () {
 
   const searchJobs = async (keyword) => {
     try {
-      const res = await axios.get(`${API_BASE}/api/jobs?search=${keyword}`);
+      const res = await axios.get(`${API_BASE}/api/jobs?search=${keyword}`,
+        {
+          headers: {
+            Authorization: localStorage.getItem("authToken") ? `Bearer ${localStorage.getItem("authToken")}` : ""
+          }
+        }
+      );
 
       setJobs(res.data.data);
       setCount(res.data.data.length);
@@ -88,7 +100,11 @@ function HomePage () {
         })
     };
 
-    axios.get(`${API_BASE}/api/jobs`)
+    axios.get(`${API_BASE}/api/jobs`, {
+      headers: {
+        Authorization: localStorage.getItem("authToken") ? `Bearer ${localStorage.getItem("authToken")}` : ""
+      }
+    })
       .then(res => {
         setJobs(res.data.data);
         setCount(res.data.data.length);

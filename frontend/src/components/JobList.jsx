@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from 'axios';
 
-import './JobList.css'
+import "./JobList.css"
+import "./LoginPrompt"
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL;
 
@@ -13,6 +14,34 @@ function JobList({title, jobs, count, onSearch}) {
   const handleViewAll = () => {
     navigate("/jobs", { state: { jobs }})
   }
+
+  const handleFavorite = async (jobId) => {
+    const token = localStorage.getItem("authToken");
+    if (!token) {
+      alert("請先登入!");
+      return;
+    }
+    const res = await axios.post(
+      `${API_BASE}/api/jobs`,
+      {job_id: jobId},
+      {
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json"
+        }
+      }
+    );
+
+    if (res.data.success && res.data.message === "removed successfully") {
+        alert("已取消收藏！");
+        window.location.reload();
+    } else if (res.data.success && res.data.message === "added successfully") {
+        alert("已加入收藏！");
+        window.location.reload();
+    } else {
+        alert("更新失敗，請稍後再試！");
+    }
+  };
 
   return (
     <div className="joblist">
@@ -56,7 +85,7 @@ function JobList({title, jobs, count, onSearch}) {
                     <span className="salary">{job.salary}</span>
                 </div>
             </div>
-            <div className="favorite" onClick={handleFavorite}>{job.like ? "❤️" : "♡"}</div>
+            <div className="favorite" onClick={()=>handleFavorite(job.id)}>{job.like ? "❤️" : "♡"}</div>
         </div>
         ))}
         <div className="view_all" onClick={handleViewAll}>{">>> 查看更多職缺"}</div>

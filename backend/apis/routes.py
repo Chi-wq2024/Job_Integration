@@ -49,6 +49,21 @@ def get_jobs_in_city(city):
     result = get_jobs_in_area(query)
     return result
 
+@jobs_blueprint.post("/api/jobs")
+def add_job_as_user_favorite_route():
+    """使用者將職缺加入收藏"""
+    raw_token = request.headers.get("Authorization")
+    query = request.get_json()
+    query = {
+        "job_id": query.get("job_id"),
+        "token": raw_token
+    }
+
+    from apis.controllers import add_job_as_user_favorite
+    result = add_job_as_user_favorite(query)
+    return result
+
+
 # 範例路由：顯示所有會員列表
 @members_blueprint.get("/api/members")
 def get_members():

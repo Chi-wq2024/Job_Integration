@@ -1,4 +1,4 @@
-from marshmallow import Schema, fields
+from marshmallow import Schema, fields, pre_load
 from passlib.hash import bcrypt
 
 class RegisterParam(Schema):
@@ -6,7 +6,9 @@ class RegisterParam(Schema):
     email = fields.Email(required=True)
     password = fields.Str(required=True)
 
+    @pre_load
     def hash_password(self, data, **kwargs) -> str:
-        password = bcrypt.hash(data["password"])
-        data["password"] = password
+        password = data["password"]
+        hashed_password = bcrypt.hash(password)
+        data["password"] = hashed_password
         return data

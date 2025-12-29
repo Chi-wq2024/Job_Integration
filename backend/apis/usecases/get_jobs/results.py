@@ -10,6 +10,7 @@ class GetJobResult:
     def _process_job(job: Job, like: bool)->dict:
 
         return {
+            "id": job.id,
             "title": job.title,
             "link": job.job_link,
             "company": job.company,

@@ -26,7 +26,9 @@ def upgrade() -> None:
     TYPE job_status_enum
     USING status::job_status_enum
     """)
-    op.add_column('member_job_favorites', sa.Column('id', sa.Integer(), autoincrement=True, nullable=False))
+    op.add_column('member_job_favorites', 
+                  sa.Column('id', sa.Integer(), sa.Identity(start=1, cycle=False), nullable=False, primary_key=True)
+    )
     # ### end Alembic commands ###
 
 

@@ -37,6 +37,17 @@ def get_jobs_with_keyword(query: dict)->dict:
     
     return result
 
+def add_job_as_user_favorite(query: dict)->dict:
+    """使用者將職缺加入收藏"""
+    from apis.usecases.add_job_as_user_favorite.parameter import AddJobAsUserFavoriteParameter
+    from apis.usecases.add_job_as_user_favorite.usecase import AddJobAsUserFavoriteUseCase
+    
+    parameters = AddJobAsUserFavoriteParameter().load(query)
+    result = AddJobAsUserFavoriteUseCase().main(parameters)
+
+    return result
+
+
 def get_members(query: dict={})->dict:
     """獲取所有成員資訊"""
     from apis.usecases.get_members.usecase import GetMemberUseCase
