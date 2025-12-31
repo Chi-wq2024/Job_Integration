@@ -16,6 +16,3 @@ COPY . .
 # 6️. 設定環境變數（production 常用）
 ENV FLASK_ENV=production
 ENV PYTHONUNBUFFERED=1
-
-# 7️. 啟動 Flask（production 用 gunicorn）
-CMD ["sh", "-c", "alembic upgrade head && gunicorn -w 4 -b 0.0.0.0:5000 app:app"]
