@@ -1,6 +1,8 @@
 from enum import Enum
 from typing import List, Optional
-from sqlalchemy import Column, ForeignKey, Integer, String, Text, and_, or_, case
+from sqlalchemy import (Column, ForeignKey, 
+                        Integer, String, Text, 
+                        and_, or_, case, UniqueConstraint)
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy.orm import relationship, backref
 from sqlalchemy.dialects.postgresql import insert
@@ -12,6 +14,10 @@ from db.models.member_job_fav import MemberJobFavorite
 class JobStatus(Enum):
     ACTIVE = "active"         # 在人力銀行上仍然存在
     INACTIVE = "inactive"
+
+class JobOrigin(Enum):
+    ONEONEONEONE = "1111"
+    ONEOFOUR = "104"
 
 class Job(DECLARATIVE_BASE):
     __tablename__ = 'jobs'
@@ -44,6 +50,23 @@ class Job(DECLARATIVE_BASE):
         default=JobStatus.ACTIVE.value
     )
 
+    origin = Column(
+        SAEnum(
+            JobOrigin,
+            name="job_origin_enum",
+            values_callable=lambda x: [e.value for e in x],
+            native_enum=True
+        ),
+        nullable=False
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "title", "company", "address", "origin",
+            name="job_identity"
+        ),
+    )
+
     @staticmethod
     def insert_job(**kwargs):
         db.session.add(Job(**kwargs))
@@ -56,7 +79,7 @@ class Job(DECLARATIVE_BASE):
                 job.get("title"), 
                 job.get("company"), 
                 job.get("address"), 
-                job.get("job_link")
+                job.get("origin")
             ) 
             for job in jobs
         ]
@@ -66,14 +89,14 @@ class Job(DECLARATIVE_BASE):
                 cls.title == title,
                 cls.company == company,
                 cls.address == address,
-                cls.job_link == job_link
+                cls.origin == origin
             )
-            for (title, company, address, job_link) in critical_info
+            for (title, company, address, origin) in critical_info
         ]
         
-        finding_jobs = db.session.query(cls.id).filter(
+        finding_jobs = [job_id for (job_id,) in db.session.query(cls.id).filter(
             or_(*conditions)
-        ).all()
+        ).all()]
         all_active_jobs_in_db = cls.get_jobs()
         deleted_jobs = [job for job in all_active_jobs_in_db if job.id not in finding_jobs]
 
@@ -131,8 +154,7 @@ class Job(DECLARATIVE_BASE):
         query = query.filter(
             or_(
                 cls.title.like(keyword),
-                cls.company.like(keyword),
-                cls.content.like(keyword)
+                cls.company.like(keyword)
             )
         )
 
@@ -141,13 +163,14 @@ class Job(DECLARATIVE_BASE):
     @classmethod
     def insert_on_conflict_do_update(cls, jobs: list):
         total_jobs = len(jobs)
-        batch_size = 20
-        for i in range(0, total_jobs, batch_size):
-            stmt = insert(cls).values(jobs[i: i+batch_size])
-            stmt.on_conflict_do_update(
-                index_elements=[cls.title, cls.company, cls.address, cls.job_link],
+        for i in range(total_jobs):
+            stmt = insert(cls).values(jobs[i])
+            stmt = stmt.on_conflict_do_update(
+                index_elements=[cls.title, cls.company, cls.address, cls.origin],
                 set_={
-                    c.key: getattr(stmt.excluded, c.key) for c in cls.__table__.columns if c.key != "id"
+                    c.key: getattr(stmt.excluded, c.key) 
+                    for c in cls.__table__.columns 
+                    if c.key != "id"
                 }
             )
             try:
