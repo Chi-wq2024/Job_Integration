@@ -73,6 +73,7 @@ class ScraperParameter:
         edu_condition = ScraperParameter._get_edu_condition(obj)
         exp_condition = ScraperParameter._get_exp_condition(obj)
         applyer_count = ScraperParameter._get_applyer_count(obj)
+        origin = "104"
 
         data = {
             "title": title,
@@ -84,7 +85,8 @@ class ScraperParameter:
             "salary": salary,
             "edu_condition": edu_condition,
             "exp_condition": exp_condition,
-            "applyer_count": applyer_count
+            "applyer_count": applyer_count,
+            "origin": origin
         }
 
         return data

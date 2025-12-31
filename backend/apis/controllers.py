@@ -37,6 +37,17 @@ def get_jobs_with_keyword(query: dict)->dict:
     
     return result
 
+def add_job_as_user_favorite(query: dict)->dict:
+    """使用者將職缺加入收藏"""
+    from apis.usecases.add_job_as_user_favorite.parameter import AddJobAsUserFavoriteParameter
+    from apis.usecases.add_job_as_user_favorite.usecase import AddJobAsUserFavoriteUseCase
+    
+    parameters = AddJobAsUserFavoriteParameter().load(query)
+    result = AddJobAsUserFavoriteUseCase().main(parameters)
+
+    return result
+
+
 def get_members(query: dict={})->dict:
     """獲取所有成員資訊"""
     from apis.usecases.get_members.usecase import GetMemberUseCase
@@ -60,3 +71,34 @@ def execute_sql_command(query: dict)->dict:
 
     return result
 
+def login(query: dict)->dict:
+    """使用者登入"""
+    from apis.usecases.login.parameters import LoginParam
+    from apis.usecases.login.usecase import LoginUsecase
+    from apis.usecases.login.result import LoginResult
+
+    parameters = LoginParam().load(query)
+    raw_result = LoginUsecase().main(parameters)
+    result = LoginResult().main(raw_result)
+
+    return result
+
+def register(query: dict)->dict:
+    """使用者註冊"""
+    from apis.usecases.register.parameters import RegisterParam
+    from apis.usecases.register.usecase import RegisterUsecase
+    from apis.usecases.register.result import RegisterResult
+
+    parameters = RegisterParam().load(query)
+    raw_result = RegisterUsecase().main(parameters)
+    result = RegisterResult().main(raw_result)
+
+    return result
+
+def get_user_info(token: str)->dict:
+    """獲取使用者資訊"""
+    from apis.usecases.get_user_info.usecase import GetUserInfoUsecase
+
+    result = GetUserInfoUsecase().main(token)
+
+    return result

@@ -7,10 +7,10 @@ class GetMemberResult:
     @staticmethod
     def _process_member_info(member: Member)->dict:
         member_info = {
-            "member_id": member.id,
+            "id": member.id,
             "username": member.username,
-            "account": member.email,
-            "create_time": member.updated_at
+            "email": member.email,
+            "created_at": member.created_at
         }
         return member_info
     def main(self, raw_data: List["Member"]):

@@ -65,12 +65,16 @@ input[type="submit"]:hover {
 }
 
 .job {
+  display: flex;
+  flex-direction: row;
   border-radius: 8px;
   width: 90%;
   background: #D9D9D9;
   padding: 15px;
 }
-
+.job_info {
+  width: 98%;
+}
 .job_title {
   font-size: 24px;
   color: #363636;
@@ -100,5 +104,9 @@ input[type="submit"]:hover {
 }
 
 .view_all {
+  cursor: pointer;
+}
+
+.favorite {
   cursor: pointer;
 }
