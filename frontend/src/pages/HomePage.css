@@ -6,30 +6,46 @@ html, body {
   background-color: #454343;
 }
 
-/* 整頁：上下排（內容區在上，footer 在下） */
+/* 整頁：上內容、下 footer */
 .layout {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* 主內容：左右排（地圖 + joblist） */
+/* 桌機：左右兩欄，接近 1:1 */
 .main-content {
   display: flex;
-  flex-direction: row;
+  gap: 16px;
   width: 100%;
   flex: 1;
+  padding: 24px 32px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
-.layout .map {             /* 左側地圖寬度 */
-  flex: 1;  
-  margin-right: 50px;
+/* 左右欄共用設定 */
+.main-content > .map-section,
+.main-content > .joblist {
+  flex: 1;
+  min-width: 0;
 }
 
-.layout .joblist {
-  width: 40%;              /* 右側職缺列表 */
-  margin-right: 20px;
-  padding: 20px;
+/* joblist 自己的 padding */
+.main-content > .joblist {
+  padding: 16px;
+}
+
+/* 手機：上下排列 */
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .main-content > .joblist {
+    padding: 12px;
+  }
 }
 
 /* --- 1. 登入提示 Modal (詢問視窗) 樣式 --- */

@@ -126,9 +126,21 @@ function HomePage () {
     <div className="layout">
       {/*  主內容左右排版 */}
       <ToastContainer />
+      <div id="top"></div>
+      {/* 主內容左右排版 */}
       <div className="main-content">
-        <TaiwanMap onCitySelect={cityClick} />
-        <JobList title={title} jobs={jobs} count={count} onSearch={searchJobs} />
+        <div className="map-section">
+          <TaiwanMap onCitySelect={cityClick} />
+        </div>
+
+        <div className="joblist">
+          <JobList
+            title={title}
+            jobs={jobs}
+            count={count}
+            onSearch={searchJobs}
+          />
+        </div>
       </div>
   
       {/* 登入提示（Yes/No） */}

@@ -1,25 +1,49 @@
-body { 
-    font-family: Arial, sans-serif; 
-    margin: 20px; 
-}
-
-table { 
-    width: 80%; 
-    border-collapse: collapse; 
-    margin-top: 20px; 
-}
-        
-th, td { 
-    border: 1px solid #ddd; 
-    padding: 8px; 
-    text-align: left; 
-}
-        
-th { 
-    background-color: #f2f2f2; 
-}
-        
-.status { 
-    font-weight: bold; 
-    color: green; 
-}
+/* ✅ 只針對 AdminPage，不要污染全站 body/table */
+.admin-page {
+    margin: 20px;
+    font-family: Arial, sans-serif;
+    overflow-x: auto; /* ✅ 允許管理頁有水平捲動 */
+  }
+  
+  /* ✅ 手機：縮小邊距 */
+  @media (max-width: 768px) {
+    .admin-page {
+      margin: 12px;
+    }
+  }
+  
+  /* ✅ 表格外層容器：可以左右滑 */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* iOS 滑動更順 */
+    margin-top: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+  
+  /* ✅ 讓表格可以比螢幕寬，才能滑 */
+  .table-scroll table {
+    width: max-content;
+    min-width: 720px; /* 欄位多可以改 800/900 */
+    border-collapse: collapse;
+  }
+  
+  /* ✅ Cell 不要硬擠換行 */
+  .table-scroll th,
+  .table-scroll td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  
+  .table-scroll th {
+    background-color: #f2f2f2;
+  }
+  
+  .status {
+    font-weight: bold;
+    color: green;
+  }
+  

@@ -12,24 +12,34 @@
 .jobs_title {
   width: 94%;
   display: flex;
-  flex-direction: row;
   justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
 }
 
+@media (max-width: 480px) {
+  .jobs_title {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 
-.search-box {
+.joblist .search-box {
   display: flex;
-  align-items: center; /* 垂直置中 */
-  margin: 20px 0px 20px 0px ;
+  align-items: center;
+  width: 100%;
+  gap: 0;                
+  margin: 20px 0;
 }
 
-input {
+.joblist .search-box input {
   font-size: 20px;
 }
 
-input[type="text"] {
-  margin: 0;
-  width: 90%;
+.joblist .search-box input[type="text"] {
+  flex: 1;
+  min-width: 0;         
+  width: auto;            
   height: 50px;
   border: none;
   outline: none;
@@ -37,21 +47,33 @@ input[type="text"] {
   border-radius: 10px 0 0 10px;
 }
 
-input[type="submit"] {
-  margin: 0;
-  position: relative;
-  border-radius: 0 10px 10px 0;
-  width: 120px;
+.joblist .search-box input[type="submit"] {
+  flex: 0 0 auto;
+  width: 96px;            /* 手機更友善（原本 120px 太大） */
   height: 50px;
   border: none;
   outline: none;
   cursor: pointer;
   transition: all 0.2s ease;
+  border-radius: 0 10px 10px 0;
+  white-space: nowrap;
 }
 
-input[type="submit"]:hover {
+.joblist .search-box input[type="submit"]:hover {
   background: #ffc107;
 }
+
+/* 手機：字體稍微小一點、按鈕再縮 */
+@media (max-width: 480px) {
+  .joblist .search-box input {
+    font-size: 16px;
+  }
+
+  .joblist .search-box input[type="submit"] {
+    width: 80px;
+  }
+}
+
 
 .jobs {
   display: flex;
@@ -109,4 +131,13 @@ input[type="submit"]:hover {
 
 .favorite {
   cursor: pointer;
+}
+
+.job_title,
+.job_title a,
+.company,
+.address,
+.salary {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }

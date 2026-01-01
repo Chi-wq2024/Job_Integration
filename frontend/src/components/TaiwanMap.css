@@ -1,15 +1,38 @@
-svg {
-    height: 100vh;
-    width:auto;
-    object-fit: contain;
+/* 地圖外層容器：防止溢出、並讓 svg 好縮放 */
+.map {
+    width: 100%;
+    overflow: hidden;     /* 防止陰影/濾鏡溢出造成左右滑 */
 }
-
-path {
+  
+  /* 只針對地圖 svg（不要影響全站 svg） */
+.map svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+  
+  /* 桌機：讓地圖更有存在感（不會縮很小） */
+@media (min-width: 769px) {
+    .map svg {
+      height: 80vh;        
+      width: 100%;
+    }
+}
+  
+  /* 手機：地圖不要佔滿整個畫面 */
+@media (max-width: 768px) {
+    .map svg {
+      max-height: 55vh;
+    }
+}
+  
+.map path {
     stroke: white;
     fill: transparent;
     transition: all 0.3s ease;
 }
-path:hover {
+  
+.map path:hover {
     fill: #ffc107;
     filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.3));
 }
