@@ -47,7 +47,7 @@ function HomePage () {
       );
 
       setJobs(res.data.data);
-      setCount(res.data.data.length);
+      setCount(res.data.data.length || 0);
       setTitle(`${city} 的最新職缺資訊`);
 
     } catch (err) {
@@ -66,7 +66,7 @@ function HomePage () {
       );
 
       setJobs(res.data.data);
-      setCount(res.data.data.length);
+      setCount(res.data.data.length || 0);
       setTitle(`${keyword} 相關職缺資訊`);
     }catch (err) {
       console.log(`搜尋職缺失敗，失敗原因: ${err}`);
@@ -117,7 +117,7 @@ function HomePage () {
     })
       .then(res => {
         setJobs(res.data.data);
-        setCount(res.data.data.length);
+        setCount(res.data.data.length || 0);
       })
       .catch(err => console.error(err));
   }, []);
