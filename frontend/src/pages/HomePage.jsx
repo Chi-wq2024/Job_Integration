@@ -45,9 +45,11 @@ function HomePage () {
           }
         }
       );
+      
+      const jobsData = res.data.data || [];
+      setJobs(jobsData);
+      setCount(jobsData.length);
 
-      setJobs(res.data.data);
-      setCount(res.data.data.length || 0);
       setTitle(`${city} 的最新職缺資訊`);
 
     } catch (err) {
@@ -65,8 +67,9 @@ function HomePage () {
         }
       );
 
-      setJobs(res.data.data);
-      setCount(res.data.data.length || 0);
+      const jobsData = res.data.data || [];
+      setJobs(jobsData);
+      setCount(jobsData.length);
       setTitle(`${keyword} 相關職缺資訊`);
     }catch (err) {
       console.log(`搜尋職缺失敗，失敗原因: ${err}`);
@@ -116,8 +119,9 @@ function HomePage () {
       }
     })
       .then(res => {
-        setJobs(res.data.data);
-        setCount(res.data.data.length || 0);
+        const jobsData = res.data.data || res.data.jobs || [];
+        setJobs(jobsData);
+        setCount(jobsData.length);
       })
       .catch(err => console.error(err));
   }, []);
