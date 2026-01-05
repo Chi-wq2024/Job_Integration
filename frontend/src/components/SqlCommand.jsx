@@ -15,7 +15,7 @@ function SqlCommand () {
     
     // 2. 向後端發送請求
     try {
-      const res = await fetch(`${API_BASE}/query`, {
+      const res = await fetch(`${API_BASE}/api/query`, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({sql_query: sqlQuery})

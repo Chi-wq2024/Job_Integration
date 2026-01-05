@@ -1,9 +1,9 @@
   .site-footer {
-    background-color: #383636;  
+    background-color: #383636;
     color: #d0d0d0;
-    padding: 40px 70px 24px;    
-    margin-top: auto;           
-    overflow: hidden;          
+    padding: 40px 70px 24px;
+    margin-top: auto;
+    overflow: hidden; /* 防止任何小溢出造成左右滑 */
   }
   
   .site-footer__inner {
@@ -14,8 +14,10 @@
     margin: 0 auto;
   }
   
+  /* 防止 flex 子項目把容器撐爆（很常是這個造成 scrollWidth 多 10~20px） */
   .footer-col {
     flex: 1;
+    min-width: 0;
   }
   
   .footer-title {
@@ -43,7 +45,7 @@
   }
   
   .footer-link {
-    color: #9fc9ff;
+    color: #9fc5ff;
     text-decoration: none;
     cursor: pointer;
   }
@@ -52,23 +54,36 @@
     text-decoration: underline;
   }
   
+  /* footer 底部那條 */
   .site-footer__bottom {
-    border-top: 1px solid rgba(255,255,255,0.08);
-    margin-top: 24px;
-    padding: 12px 0 0;
+    max-width: 1200px;
+    margin: 20px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
     text-align: center;
-    font-size: 0.85rem;
-    opacity: 0.6;
+    font-size: 0.9rem;
+    opacity: 0.8;
   }
-
-  .logout {
-    cursor: pointer;
-  }
-
-  /* 手機版：三欄改一欄 */
-  @media (max-width: 900px) {
+  
+  /* ===========================
+     手機版：改直排 + 縮小 padding
+     =========================== */
+  @media (max-width: 768px) {
+    .site-footer {
+      padding: 24px 16px 16px;  
+    }
+  
     .site-footer__inner {
-      flex-direction: column;
+      flex-direction: column;   /* 三欄改直排 */
+      gap: 16px;
+    }
+  
+    /* 長字/長連結強制換行，避免撐爆 */
+    .site-footer a,
+    .footer-text,
+    .footer-list li {
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
   }
   

@@ -32,7 +32,7 @@ function TaiwanMap({ onCitySelect }) {
   
   return (
     <div className="map">
-      <svg viewBox="0 0 1440 2055">
+      <svg viewBox="0 0 1440 2055" preserveAspectRatio="xMidYMid meet">
         {cities.map((city, index) => (
           <path 
             key={index} 

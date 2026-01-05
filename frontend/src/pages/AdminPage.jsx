@@ -31,20 +31,21 @@ function AdminPage () {
   }, [])
 
   return (
-    <div style={{ margin: "20px", fontFamily: "Arial, sans-serif" }}>
+    <div className="admin-page">
       <h1>📋 系統管理儀表板</h1>
-
+  
       <h2>系統總覽</h2>
-        <DashboardDigest job_count={job_count} api_active={api_active}/>
-
+      <DashboardDigest job_count={job_count} api_active={api_active} />
+  
       <h2>🧑‍💻 會員列表</h2>
-        <MemberList members={members}/>
-
+      <div className="table-scroll">
+        <MemberList members={members} />
+      </div>
+  
       <h2>🔎 SQL 查詢工具 (DBA Only)</h2>
-        <SqlCommand/>
-
+      <SqlCommand />
     </div>
-  );
+  );  
 };
 
 export default AdminPage;

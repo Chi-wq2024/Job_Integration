@@ -39,7 +39,7 @@ export default function SiteFooter({ userState }) {
           <div className="footer-title">其他連結</div>
           <ul className="footer-list">
             <li>
-              <a className="footer-link" href="http://localhost:5173/">
+              <a className="footer-link" href="#top">
                 回到地圖最上方 →
               </a>
             </li>
