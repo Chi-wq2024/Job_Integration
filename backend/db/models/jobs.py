@@ -78,8 +78,7 @@ class Job(DECLARATIVE_BASE):
             (
                 job.get("title"), 
                 job.get("company"), 
-                job.get("address"), 
-                job.get("origin")
+                job.get("address")
             ) 
             for job in jobs
         ]
@@ -91,7 +90,7 @@ class Job(DECLARATIVE_BASE):
                 cls.address == address,
                 cls.origin == origin
             )
-            for (title, company, address, origin) in critical_info
+            for (title, company, address) in critical_info
         ]
         
         finding_jobs = [job_id for (job_id,) in db.session.query(cls.id).filter(
@@ -168,7 +167,6 @@ class Job(DECLARATIVE_BASE):
     def insert_on_conflict_do_update(cls, jobs: list):
         total_jobs = len(jobs)
         for i in range(total_jobs):
-            stmts = []
             stmt = insert(cls).values(jobs[i])
             stmt = stmt.on_conflict_do_update(
                 index_elements=[cls.title, cls.company, cls.address, cls.origin],
@@ -178,12 +176,10 @@ class Job(DECLARATIVE_BASE):
                     if c.key != "id"
                 }
             )
-            stmts.append(stmt)
 
-        try:
-            for stmt in stmts:
+            try:
                 db.session.execute(stmt)
-            db.session.commit()
-        except Exception as e:
-            db.session.rollback()
-            print(f"Insert Error: {e}")
+                db.session.commit()
+            except Exception as e:
+                db.session.rollback()
+                print(f"Insert Error: {e}")
