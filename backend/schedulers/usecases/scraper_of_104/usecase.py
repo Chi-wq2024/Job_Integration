@@ -1,6 +1,6 @@
 import requests
 
-from db.models.jobs import Job
+from db.models.jobs import Job, JobOrigin
 from schedulers.usecases.scraper_of_104.result import ScraperParameter
 
 class Scraper104Usecase:
@@ -45,4 +45,4 @@ class Scraper104Usecase:
         Job.insert_on_conflict_do_update(jobs=jobs)
 
         # 4. 將人力銀行中已不存在的職缺進行軟刪除
-        Job.delete_missing_jobs(jobs=jobs)
+        Job.delete_missing_jobs(jobs=jobs, origin=JobOrigin.ONEOFOUR.value)

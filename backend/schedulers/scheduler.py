@@ -12,6 +12,8 @@ def scraper_of_1111():
     usecase.execute()
 
 if __name__ == "__main__":
+    # scraper_of_104()
+    # scraper_of_1111()
     scheduler = BlockingScheduler()
     scheduler.add_job(scraper_of_104, 'interval', hours=0.5)
     try:

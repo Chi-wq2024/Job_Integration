@@ -168,6 +168,7 @@ class Job(DECLARATIVE_BASE):
     def insert_on_conflict_do_update(cls, jobs: list):
         total_jobs = len(jobs)
         for i in range(total_jobs):
+            stmts = []
             stmt = insert(cls).values(jobs[i])
             stmt = stmt.on_conflict_do_update(
                 index_elements=[cls.title, cls.company, cls.address, cls.origin],
@@ -177,9 +178,12 @@ class Job(DECLARATIVE_BASE):
                     if c.key != "id"
                 }
             )
-            try:
+            stmts.append(stmt)
+
+        try:
+            for stmt in stmts:
                 db.session.execute(stmt)
-                db.session.commit()
-            except Exception as e:
-                db.session.rollback()
-                print(f"Insert Error: {e}")
+            db.session.commit()
+        except Exception as e:
+            db.session.rollback()
+            print(f"Insert Error: {e}")
