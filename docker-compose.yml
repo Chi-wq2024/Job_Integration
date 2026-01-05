@@ -14,19 +14,20 @@ services:
       FLASK_ENV: production
     networks:
       - job_market_network
-    command:
-      - alembic upgrade head
-      - gunicorn -w 4 -b 0.0.0.0:5000 app:app
+    command: sh -c "alembic upgrade head && gunicorn -w 4 -b 0.0.0.0:5000 app:app"
 
   scheduler:
     build:
       context: ./backend
+    env_file:
+      - .env
+    environment:
+      FLASK_ENV: production
     networks:
       - job_market_network
     depends_on:
       - backend
-    command:
-      - python schedulers/schedulers.py
+    command: python -m schedulers.scheduler
 
   frontend:
     build:

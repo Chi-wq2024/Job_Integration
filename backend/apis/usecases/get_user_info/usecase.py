@@ -19,6 +19,7 @@ class GetUserInfoUsecase:
             result = {"success": False, "error": str(e)}
             return result
         user_info = {
+            "id": user.id,
             "username": user.username,
             "email": user.email,
         }

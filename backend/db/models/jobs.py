@@ -73,7 +73,7 @@ class Job(DECLARATIVE_BASE):
         db.session.commit()
 
     @classmethod
-    def delete_missing_jobs(cls, jobs: list):
+    def delete_missing_jobs(cls, jobs: list, origin: str):
         critical_info = [
             (
                 job.get("title"), 
@@ -97,7 +97,8 @@ class Job(DECLARATIVE_BASE):
         finding_jobs = [job_id for (job_id,) in db.session.query(cls.id).filter(
             or_(*conditions)
         ).all()]
-        all_active_jobs_in_db = cls.get_jobs()
+        
+        all_active_jobs_in_db = cls.get_jobs(**{"origin": origin})
         deleted_jobs = [job for job in all_active_jobs_in_db if job.id not in finding_jobs]
 
         for job in deleted_jobs:
@@ -128,6 +129,9 @@ class Job(DECLARATIVE_BASE):
 
         if "area_id" in kwargs:
             query = query.filter(cls.area_id == kwargs.get("area_id"))
+
+        if "origin" in kwargs:
+            query = query.filter(cls.origin == kwargs.get("origin"))
 
         return query.filter(cls.status == JobStatus.ACTIVE.value).all()
     

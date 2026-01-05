@@ -8,6 +8,7 @@ import "./LoginPrompt"
 const API_BASE = import.meta.env.VITE_API_BASE_URL;
 
 function JobList({title, jobs, count, onSearch}) {
+  console.log(jobs)
 
   const [keyword, setKeyword] = useState("");
   const navigate = useNavigate();
@@ -79,10 +80,11 @@ function JobList({title, jobs, count, onSearch}) {
                         {job.title}
                     </a>
                 </div>
+                <div className={`job_origin_${job.origin}`}>{job.origin}</div>
                 <div className="company">{job.company}</div>
                 <div>
-                    <span className="address">{job.address}</span>
-                    <span className="salary">{job.salary}</span>
+                    <div className="address">職缺地點: {job.address}</div>
+                    <div className="salary">薪資範圍: {job.salary}</div>
                 </div>
             </div>
             <div className="favorite" onClick={()=>handleFavorite(job.id)}>{job.like ? "❤️" : "♡"}</div>
