@@ -1,3 +1,4 @@
+from typing import List
 from sqlalchemy import Column, Integer, ForeignKey, DateTime, func
 from sqlalchemy.orm import relationship
 from db.connector import DECLARATIVE_BASE
@@ -21,10 +22,10 @@ class MemberJobFavorite(DECLARATIVE_BASE):
     member = relationship("Member", back_populates="job_favorites")
     job = relationship("Job", back_populates="member_favorites")
 
-    def get_record(member_id: int, job_id: int) -> bool:
+    def get_record(**kwargs) -> List["MemberJobFavorite"]:
         """檢查會員是否已將該職缺加入收藏"""
         record = db.session.query(MemberJobFavorite)\
-            .filter_by(member_id=member_id, job_id=job_id).first()
+            .filter_by(**kwargs).all()
         
         return record
     

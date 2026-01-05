@@ -43,11 +43,15 @@ class AddJobAsUserFavoriteUseCase:
         user_id = AddJobAsUserFavoriteUseCase._get_user_id(payload)
 
         # 2. 檢查是否已收藏該職缺
-        record = MemberJobFavorite.get_record(user_id, job_id)
-        is_favorite = bool(record)
+        query = {
+            "member_id": user_id,
+            "job_id": job_id
+        }
+        records = MemberJobFavorite.get_record(**query)
+        is_favorite = bool(records)
         if is_favorite:
             # 3. 已收藏則移除收藏
-            MemberJobFavorite.remove_record(record)
+            MemberJobFavorite.remove_record(records[0])
             result = {"success": True, "message": "removed successfully"}
         else:
             # 4. 未收藏則新增收藏

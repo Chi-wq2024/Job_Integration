@@ -54,10 +54,7 @@ def add_job_as_user_favorite_route():
     """使用者將職缺加入收藏"""
     raw_token = request.headers.get("Authorization")
     query = request.get_json()
-    query = {
-        "job_id": query.get("job_id"),
-        "token": raw_token
-    }
+    query.update({"token": raw_token})
 
     from apis.controllers import add_job_as_user_favorite
     result = add_job_as_user_favorite(query)
@@ -70,6 +67,12 @@ def get_members():
     """獲取會員列表"""
     from apis.controllers import get_members
     result = get_members()
+    return result
+
+@members_blueprint.get("/api/members/<int:member_id>/jobs")
+def get_member_favorite_jobs_route(member_id: int):
+    from apis.controllers import get_member_favorite_jobs
+    result = get_member_favorite_jobs(member_id)
     return result
 
 # 新增 SQL 查詢執行路由

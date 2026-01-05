@@ -41,7 +41,6 @@ def add_job_as_user_favorite(query: dict)->dict:
     """使用者將職缺加入收藏"""
     from apis.usecases.add_job_as_user_favorite.parameter import AddJobAsUserFavoriteParameter
     from apis.usecases.add_job_as_user_favorite.usecase import AddJobAsUserFavoriteUseCase
-    
     parameters = AddJobAsUserFavoriteParameter().load(query)
     result = AddJobAsUserFavoriteUseCase().main(parameters)
 
@@ -56,6 +55,19 @@ def get_members(query: dict={})->dict:
     members = GetMemberUseCase().main(query)
     result = GetMemberResult().main(members)
     result = {"status": "success", "data": result}
+
+    return result
+
+def get_member_favorite_jobs(member_id: int):
+    """獲取使用者的收藏職缺資訊"""
+    from apis.usecases.get_member_favorite_jobs.parameter import GetMemberFavoriteJobsParameter
+    from apis.usecases.get_member_favorite_jobs.usecase import GetMemberFavUsecase
+    from apis.usecases.get_member_favorite_jobs.result import GetMemberFavResult
+
+    query = {"member_id": member_id}
+    parameter = GetMemberFavoriteJobsParameter().load(query)
+    raw_result = GetMemberFavUsecase().main(parameter)
+    result = GetMemberFavResult().main(raw_result)
 
     return result
 

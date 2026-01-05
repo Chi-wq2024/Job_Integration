@@ -16,7 +16,8 @@ class GetJobResult:
             "company": job.company,
             "address": job.address,
             "salary": job.salary,
-            "like": like
+            "like": like,
+            "origin": job.origin.value
         }
 
     def main(self, jobs: List["Job"]):

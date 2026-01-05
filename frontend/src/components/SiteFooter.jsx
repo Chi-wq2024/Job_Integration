@@ -22,6 +22,8 @@ export default function SiteFooter({ userState }) {
             前往儀表板 →
           </a>
           <div className="footer-link" onClick={clickLogout}>{ userState === "login"? "登出 →": ""}</div>
+          <a href="/jobs/members/favorites"
+          className="footer-link">{ userState == "login"? "查看收藏職缺 →": ""}</a>
         </div>
 
         {/* 中欄：專題資訊 */}
