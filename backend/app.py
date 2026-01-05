@@ -3,6 +3,7 @@ load_dotenv()
 
 from flask import Flask
 from flask_cors import CORS
+from db.connector import db
 
 # 既有功能
 from apis.routes import (
@@ -25,6 +26,13 @@ def create_app():
     app.register_blueprint(members_blueprint)
     app.register_blueprint(admin_blueprint)
     app.register_blueprint(auth_blueprint)
+    
+    # 每次 request 結束都清掉 session
+    @app.teardown_request
+    def teardown_request(exception):
+        if exception:
+            db.session.rollback()
+        db.session.remove()
 
     return app
 

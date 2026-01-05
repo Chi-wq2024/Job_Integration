@@ -114,7 +114,7 @@ class Job(DECLARATIVE_BASE):
             query = db.session.query(
                 cls,
                 case(
-                    (MemberJobFavorite.id.isnot(None), True), 
+                    (MemberJobFavorite.job_id.isnot(None), True), 
                     else_=False
                 ).label("like") 
             ).outerjoin(
@@ -142,7 +142,7 @@ class Job(DECLARATIVE_BASE):
             query = db.session.query(
                 cls,
                 case(
-                    (MemberJobFavorite.id.isnot(None), True), 
+                    (MemberJobFavorite.job_id.isnot(None), True), 
                     else_=False
                 ).label("like") 
             ).outerjoin(
@@ -167,8 +167,8 @@ class Job(DECLARATIVE_BASE):
     @classmethod
     def insert_on_conflict_do_update(cls, jobs: list):
         total_jobs = len(jobs)
+        stmts = []
         for i in range(total_jobs):
-            stmts = []
             stmt = insert(cls).values(jobs[i])
             stmt = stmt.on_conflict_do_update(
                 index_elements=[cls.title, cls.company, cls.address, cls.origin],

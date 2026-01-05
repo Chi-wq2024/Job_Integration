@@ -8,8 +8,6 @@ from db.connector import db
 class MemberJobFavorite(DECLARATIVE_BASE):
     __tablename__ = 'member_job_favorites'
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-
     # 外來鍵：指向會員表
     member_id = Column(Integer, ForeignKey('members.id'), primary_key=True)
     # 外來鍵：指向職缺表

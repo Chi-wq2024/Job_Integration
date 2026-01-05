@@ -8,6 +8,7 @@ class GetJobResult:
 
     @staticmethod
     def _process_job(job: Job, like: bool)->dict:
+        origin_value = job.origin.value if job.origin else None
 
         return {
             "id": job.id,
@@ -17,7 +18,7 @@ class GetJobResult:
             "address": job.address,
             "salary": job.salary,
             "like": like,
-            "origin": job.origin.value
+            "origin": origin_value
         }
 
     def main(self, jobs: List["Job"]):

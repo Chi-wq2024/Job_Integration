@@ -1,31 +1,35 @@
-from sqlalchemy import NullPool, create_engine
+
+
+from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, scoped_session, sessionmaker
+from sqlalchemy.pool import NullPool
 
 from config import config
 
 DECLARATIVE_BASE = declarative_base()
 
 class Connector:
-    def __init__(self,
-                 username: str,
-                 password: str,
-                 host: str,
-                 port: int,
-                 db_name: str,
-                 echo: bool=True):
-        self.echo = echo
+    def __init__(
+        self,
+        username: str,
+        password: str,
+        host: str,
+        port: int,
+        db_name: str,
+        echo: bool = True,
+    ):
         self.engine_url = (
             f"postgresql+psycopg2://{username}:{password}@{host}:{port}/{db_name}"
         )
-        self.engine = self._create_engine(self.engine_url, self.echo)
-        self.session_factory = scoped_session(sessionmaker(bind=self.engine))
-        self.session = self.session_factory()
-        self.base = DECLARATIVE_BASE
+        self.engine = create_engine(
+            self.engine_url,
+            echo=echo,
+            pool_pre_ping=True,
+            poolclass=NullPool,
+        )
 
-    def _create_engine(self, engine_url: str, echo: bool):
-        engine = create_engine(engine_url, echo=echo, pool_pre_ping=True, poolclass=NullPool)
-        return engine
-    
+        self.session = scoped_session(sessionmaker(bind=self.engine))
+        self.base = DECLARATIVE_BASE
 
 db = Connector(
     username=config.DB_USERNAME,
