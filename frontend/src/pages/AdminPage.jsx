@@ -16,7 +16,8 @@ function AdminPage () {
   useEffect(() => {
     axios.get(`${API_BASE}/api/jobs`)
       .then(res => {
-        setCount(res.data.data.length || 0);
+        const jobsData = res.data.data || [];
+        setCount(jobsData.length);
         setActive(res.data.status || "inactive");
       })
       .catch(err => console.error(err));
