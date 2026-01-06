@@ -15,7 +15,7 @@ if __name__ == "__main__":
     # scraper_of_104()
     # scraper_of_1111()
     scheduler = BlockingScheduler()
-    scheduler.add_job(scraper_of_104, 'interval', hours=0.5)
+    scheduler.add_job(scraper_of_104, 'interval', hours=3)
     try:
         scheduler.start()
     except (KeyboardInterrupt, SystemExit):
